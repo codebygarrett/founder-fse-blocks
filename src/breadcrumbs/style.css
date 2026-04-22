@@ -49,3 +49,9 @@
 	color: var(--wp--preset--color--border-strong);
 	user-select: none;
 }
+
+@media (prefers-reduced-motion: reduce) {
+	.founder-fse-breadcrumbs__item a {
+		transition: none;
+	}
+}
