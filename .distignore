@@ -1,0 +1,21 @@
+# Paths excluded from the distribution zip produced by `wp dist-archive`.
+
+/.git
+/.github
+/.gitignore
+/.distignore
+/node_modules
+/src
+
+# Editor / IDE junk
+/.vscode
+/.idea
+.DS_Store
+
+# Dev config
+/package.json
+/package-lock.json
+
+# Test / audit artifacts
+*.log
+*.map

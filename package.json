@@ -1,0 +1,20 @@
+{
+	"name": "founder-fse-blocks",
+	"version": "0.1.0",
+	"description": "Founder FSE Blocks — companion plugin providing custom blocks for the Founder FSE theme.",
+	"author": "Garrett Johnson <garrett@modifymedia.com>",
+	"license": "GPL-2.0-or-later",
+	"private": true,
+	"main": "build/index.js",
+	"scripts": {
+		"build": "wp-scripts build --webpack-src-dir=src --output-path=build",
+		"start": "wp-scripts start --webpack-src-dir=src --output-path=build",
+		"format": "wp-scripts format",
+		"lint:js": "wp-scripts lint-js",
+		"lint:css": "wp-scripts lint-style",
+		"packages-update": "wp-scripts packages-update"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^32.0.0"
+	}
+}
