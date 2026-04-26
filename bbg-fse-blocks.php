@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: Founder FSE Blocks
- * Plugin URI:  https://github.com/codebygarrett/founder-fse-blocks
- * Description: Custom blocks that complement the Founder FSE theme. Currently ships the <code>founder-fse/breadcrumbs</code> server-rendered breadcrumb trail. Install alongside the Founder FSE theme; the theme's default templates will render the breadcrumb automatically when this plugin is active.
+ * Plugin Name: FSE Blocks
+ * Plugin URI:  https://github.com/codebygarrett/bbg-fse-blocks
+ * Description: Custom blocks that complement the FSE theme. Currently ships the <code>bbg-fse/breadcrumbs</code> server-rendered breadcrumb trail. Install alongside the FSE theme; the theme's default templates will render the breadcrumb automatically when this plugin is active.
  * Version:     0.1.0
  * Requires at least: 6.9
  * Requires PHP: 8.0
@@ -10,9 +10,9 @@
  * Author URI:  https://modifymedia.com
  * License:     GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: founder-fse-blocks
+ * Text Domain: bbg-fse-blocks
  *
- * @package FounderFSEBlocks
+ * @package bbg_fse_blocks
  */
 
 declare( strict_types=1 );
@@ -21,12 +21,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! defined( 'FOUNDER_FSE_BLOCKS_VERSION' ) ) {
-	define( 'FOUNDER_FSE_BLOCKS_VERSION', '0.1.0' );
+if ( ! defined( 'BBG_FSE_BLOCKS_VERSION' ) ) {
+	define( 'BBG_FSE_BLOCKS_VERSION', '0.1.0' );
 }
 
-if ( ! defined( 'FOUNDER_FSE_BLOCKS_DIR' ) ) {
-	define( 'FOUNDER_FSE_BLOCKS_DIR', plugin_dir_path( __FILE__ ) );
+if ( ! defined( 'BBG_FSE_BLOCKS_DIR' ) ) {
+	define( 'BBG_FSE_BLOCKS_DIR', plugin_dir_path( __FILE__ ) );
 }
 
 /**
@@ -42,18 +42,18 @@ if ( ! defined( 'FOUNDER_FSE_BLOCKS_DIR' ) ) {
  * @since 0.1.0
  * @return void
  */
-function founder_fse_blocks_register() {
+function bbg_fse_blocks_register() {
 	$blocks = array( 'breadcrumbs' );
 
 	foreach ( $blocks as $block_name ) {
-		$path = FOUNDER_FSE_BLOCKS_DIR . "build/{$block_name}";
+		$path = BBG_FSE_BLOCKS_DIR . "build/{$block_name}";
 
 		if ( is_readable( $path . '/block.json' ) ) {
 			register_block_type( $path );
 		}
 	}
 }
-add_action( 'init', 'founder_fse_blocks_register' );
+add_action( 'init', 'bbg_fse_blocks_register' );
 
 /**
  * Load translations so block strings localize correctly when this plugin is
@@ -62,14 +62,14 @@ add_action( 'init', 'founder_fse_blocks_register' );
  * @since 0.1.0
  * @return void
  */
-function founder_fse_blocks_load_textdomain() {
+function bbg_fse_blocks_load_textdomain() {
 	load_plugin_textdomain(
-		'founder-fse-blocks',
+		'bbg-fse-blocks',
 		false,
 		dirname( plugin_basename( __FILE__ ) ) . '/languages/'
 	);
 }
-add_action( 'init', 'founder_fse_blocks_load_textdomain' );
+add_action( 'init', 'bbg_fse_blocks_load_textdomain' );
 
 /**
  * Build an ordered list of breadcrumb items for the current WP context.
@@ -77,9 +77,9 @@ add_action( 'init', 'founder_fse_blocks_load_textdomain' );
  * Covers: singular posts (with primary category trail), pages (with parent
  * chain), taxonomy archives (with term ancestry), author/date archives,
  * search, 404, and the blog page on static-front-page sites. Used by the
- * founder-fse/breadcrumbs block's render.php.
+ * bbg-fse/breadcrumbs block's render.php.
  *
- * Function name retains the `founder_fse_` prefix so the block's render.php
+ * Function name retains the `bbg_fse_` prefix so the block's render.php
  * doesn't need to be renamed when this plugin is installed. The plugin
  * guards against double-definition if an older bundled version is still in
  * the theme.
@@ -89,12 +89,12 @@ add_action( 'init', 'founder_fse_blocks_load_textdomain' );
  * @param string $home_label Label for the Home link.
  * @return array<int,array{label:string,url:string}>
  */
-if ( ! function_exists( 'founder_fse_build_breadcrumbs' ) ) {
-	function founder_fse_build_breadcrumbs( bool $show_home = true, string $home_label = '' ): array {
+if ( ! function_exists( 'bbg_fse_build_breadcrumbs' ) ) {
+	function bbg_fse_build_breadcrumbs( bool $show_home = true, string $home_label = '' ): array {
 		$crumbs = array();
 
 		if ( '' === $home_label ) {
-			$home_label = __( 'Home', 'founder-fse-blocks' );
+			$home_label = __( 'Home', 'bbg-fse-blocks' );
 		}
 
 		if ( $show_home ) {
@@ -167,7 +167,7 @@ if ( ! function_exists( 'founder_fse_build_breadcrumbs' ) ) {
 		if ( is_author() ) {
 			$author   = get_queried_object();
 			$crumbs[] = array(
-				'label' => $author ? $author->display_name : __( 'Author', 'founder-fse-blocks' ),
+				'label' => $author ? $author->display_name : __( 'Author', 'bbg-fse-blocks' ),
 				'url'   => '',
 			);
 			return $crumbs;
@@ -175,7 +175,7 @@ if ( ! function_exists( 'founder_fse_build_breadcrumbs' ) ) {
 
 		if ( is_year() ) {
 			$crumbs[] = array(
-				'label' => get_the_date( _x( 'Y', 'yearly archives date format', 'founder-fse-blocks' ) ),
+				'label' => get_the_date( _x( 'Y', 'yearly archives date format', 'bbg-fse-blocks' ) ),
 				'url'   => '',
 			);
 			return $crumbs;
@@ -183,7 +183,7 @@ if ( ! function_exists( 'founder_fse_build_breadcrumbs' ) ) {
 
 		if ( is_month() ) {
 			$crumbs[] = array(
-				'label' => get_the_date( _x( 'F Y', 'monthly archives date format', 'founder-fse-blocks' ) ),
+				'label' => get_the_date( _x( 'F Y', 'monthly archives date format', 'bbg-fse-blocks' ) ),
 				'url'   => '',
 			);
 			return $crumbs;
@@ -200,7 +200,7 @@ if ( ! function_exists( 'founder_fse_build_breadcrumbs' ) ) {
 		if ( is_search() ) {
 			$crumbs[] = array(
 				/* translators: %s: search query. */
-				'label' => sprintf( __( 'Search: %s', 'founder-fse-blocks' ), get_search_query() ),
+				'label' => sprintf( __( 'Search: %s', 'bbg-fse-blocks' ), get_search_query() ),
 				'url'   => '',
 			);
 			return $crumbs;
@@ -208,7 +208,7 @@ if ( ! function_exists( 'founder_fse_build_breadcrumbs' ) ) {
 
 		if ( is_404() ) {
 			$crumbs[] = array(
-				'label' => __( 'Page not found', 'founder-fse-blocks' ),
+				'label' => __( 'Page not found', 'bbg-fse-blocks' ),
 				'url'   => '',
 			);
 			return $crumbs;

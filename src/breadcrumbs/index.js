@@ -1,5 +1,5 @@
 /**
- * Founder FSE — Breadcrumbs block registration entry.
+ * FSE — Breadcrumbs block registration entry.
  *
  * Bundled by @wordpress/scripts into build/breadcrumbs/index.js alongside an
  * auto-generated index.asset.php containing exact dependency declarations.

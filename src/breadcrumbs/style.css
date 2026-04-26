@@ -1,17 +1,17 @@
 /**
- * Founder FSE — Breadcrumbs block default styles.
+ * FSE — Breadcrumbs block default styles.
  *
  * Uses theme.json design tokens throughout. Users can override color,
  * typography, and spacing via the block's own sidebar controls.
  */
 
-.wp-block-founder-fse-breadcrumbs {
+.wp-block-bbg-fse-breadcrumbs {
 	font-size: var(--wp--preset--font-size--sm);
 	color: var(--wp--preset--color--on-surface-muted);
 	line-height: 1.5;
 }
 
-.founder-fse-breadcrumbs__list {
+.bbg-fse-breadcrumbs__list {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -21,37 +21,37 @@
 	padding: 0;
 }
 
-.founder-fse-breadcrumbs__item {
+.bbg-fse-breadcrumbs__item {
 	display: inline-flex;
 	align-items: center;
 	gap: var(--wp--preset--spacing--2);
 	margin: 0;
 }
 
-.founder-fse-breadcrumbs__item a {
+.bbg-fse-breadcrumbs__item a {
 	color: inherit;
 	text-decoration: none;
 	transition: color 0.15s ease;
 }
 
-.founder-fse-breadcrumbs__item a:hover,
-.founder-fse-breadcrumbs__item a:focus-visible {
+.bbg-fse-breadcrumbs__item a:hover,
+.bbg-fse-breadcrumbs__item a:focus-visible {
 	color: var(--wp--preset--color--primary);
 	text-decoration: underline;
 }
 
-.founder-fse-breadcrumbs__item [aria-current="page"] {
+.bbg-fse-breadcrumbs__item [aria-current="page"] {
 	color: var(--wp--preset--color--on-surface);
 	font-weight: 500;
 }
 
-.founder-fse-breadcrumbs__separator {
+.bbg-fse-breadcrumbs__separator {
 	color: var(--wp--preset--color--border-strong);
 	user-select: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.founder-fse-breadcrumbs__item a {
+	.bbg-fse-breadcrumbs__item a {
 		transition: none;
 	}
 }

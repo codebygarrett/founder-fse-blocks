@@ -1,7 +1,7 @@
 {
-	"name": "founder-fse-blocks",
+	"name": "bbg-fse-blocks",
 	"version": "0.1.0",
-	"description": "Founder FSE Blocks — companion plugin providing custom blocks for the Founder FSE theme.",
+	"description": "FSE Blocks — companion plugin providing custom blocks for the FSE theme.",
 	"author": "Garrett Johnson <garrett@modifymedia.com>",
 	"license": "GPL-2.0-or-later",
 	"private": true,

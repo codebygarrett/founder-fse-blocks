@@ -1,5 +1,5 @@
 /**
- * Founder FSE — Breadcrumbs block editor component.
+ * FSE — Breadcrumbs block editor component.
  *
  * Uses @wordpress/server-side-render for a live context-aware preview in the
  * site editor, and InspectorControls for the separator / home-link / home-label
@@ -28,24 +28,24 @@ export default function Edit( { attributes, setAttributes } ) {
 		<>
 			<InspectorControls>
 				<PanelBody
-					title={ __( 'Breadcrumbs', 'founder-fse' ) }
+					title={ __( 'Breadcrumbs', 'bbg-fse' ) }
 					initialOpen={ true }
 				>
 					<ToggleControl
-						label={ __( 'Show home link', 'founder-fse' ) }
+						label={ __( 'Show home link', 'bbg-fse' ) }
 						checked={ !! showHome }
 						onChange={ ( value ) =>
 							setAttributes( { showHome: value } )
 						}
 						help={ __(
 							'Prepend a link to the site home.',
-							'founder-fse'
+							'bbg-fse'
 						) }
 					/>
 
 					{ showHome && (
 						<TextControl
-							label={ __( 'Home label', 'founder-fse' ) }
+							label={ __( 'Home label', 'bbg-fse' ) }
 							value={ homeLabel || '' }
 							onChange={ ( value ) =>
 								setAttributes( { homeLabel: value } )
@@ -54,12 +54,12 @@ export default function Edit( { attributes, setAttributes } ) {
 					) }
 
 					<BaseControl
-						label={ __( 'Separator', 'founder-fse' ) }
+						label={ __( 'Separator', 'bbg-fse' ) }
 						help={ __(
 							'Pick a preset or type a custom character.',
-							'founder-fse'
+							'bbg-fse'
 						) }
-						id="founder-fse-breadcrumbs-separator"
+						id="bbg-fse-breadcrumbs-separator"
 					>
 						<ButtonGroup style={ { marginBottom: '8px' } }>
 							{ SEPARATOR_PRESETS.map( ( sep ) => (
@@ -75,7 +75,7 @@ export default function Edit( { attributes, setAttributes } ) {
 									}
 									aria-label={ `${ __(
 										'Use separator',
-										'founder-fse'
+										'bbg-fse'
 									) } ${ sep }` }
 								>
 									{ sep }
@@ -96,7 +96,7 @@ export default function Edit( { attributes, setAttributes } ) {
 
 			<div { ...blockProps }>
 				<ServerSideRender
-					block="founder-fse/breadcrumbs"
+					block="bbg-fse/breadcrumbs"
 					attributes={ attributes }
 				/>
 			</div>

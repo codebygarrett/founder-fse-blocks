@@ -1,7 +1,7 @@
 {
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
-  "name": "founder-fse/breadcrumbs",
+  "name": "bbg-fse/breadcrumbs",
   "version": "0.1.0",
   "title": "Breadcrumbs",
   "category": "theme",
@@ -13,7 +13,7 @@
     "hierarchy",
     "trail"
   ],
-  "textdomain": "founder-fse-blocks",
+  "textdomain": "bbg-fse-blocks",
   "attributes": {
     "separator": {
       "type": "string",
