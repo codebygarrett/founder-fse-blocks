@@ -29,6 +29,11 @@ if ( ! defined( 'BBG_FSE_BLOCKS_DIR' ) ) {
 	define( 'BBG_FSE_BLOCKS_DIR', plugin_dir_path( __FILE__ ) );
 }
 
+// "View details" on the plugins screen, served from the bundled readme.txt
+// (no wp.org listing involved).
+require_once BBG_FSE_BLOCKS_DIR . 'plugin-details.php';
+BBG_FSE_Blocks_Plugin_Details::register( __FILE__ );
+
 /**
  * Register every block this plugin ships.
  *
